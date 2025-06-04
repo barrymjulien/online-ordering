@@ -1,0 +1,3 @@
+# This file makes the 'styles' directory trackable by Git even if empty.
+# It can be used for additional global styles or theme files.
+# Next.js App Router typically places 'globals.css' in 'src/app/globals.css'.
