@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./online_ordering # Path to Django project
+      dockerfile: Dockerfile
+    container_name: online_ordering_backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./online_ordering:/app # Mounts the local Django project directory into the container
+      # - static_volume:/app/staticfiles # For collecting static files in production-like setup
+      # - media_volume:/app/mediafiles   # For user-uploaded media
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./online_ordering/.env # Passes environment variables from .env file
+    depends_on:
+      - db # Optional: if using a local Dockerized DB
+    networks:
+      - online_ordering_network
+
+  frontend:
+    build:
+      context: ./frontend # Path to Next.js project
+      dockerfile: Dockerfile
+    container_name: online_ordering_frontend
+    # The default CMD in frontend/Dockerfile is `node server.js` which is for production.
+    # For development, we want `npm run dev`.
+    # We can achieve this by overriding the command or by having a dev stage in Dockerfile.
+    # For simplicity here, we assume the Dockerfile's CMD is suitable or will be adjusted.
+    # If using `npm run dev`, you'd also want to mount the source code.
+    command: npm run dev # Overriding CMD for development
+    volumes:
+      - ./frontend:/app # Mounts local Next.js project directory
+      - /app/node_modules # Anonymous volume to prevent local node_modules from overwriting container's
+      - /app/.next # Anonymous volume for Next.js build artifacts
+    ports:
+      - "3000:3000"
+    environment:
+      # Ensures Next.js reloads properly in Docker
+      - WATCHPACK_POLLING=true 
+      # Point to the backend API. If backend is running on host machine from Docker's perspective:
+      # - NEXT_PUBLIC_API_URL=http://host.docker.internal:8000/api 
+      # If backend is another service in this docker-compose file:
+      - NEXT_PUBLIC_API_URL=http://backend:8000/api 
+    depends_on:
+      - backend
+    networks:
+      - online_ordering_network
+
+  db: # Optional: PostgreSQL service if running DB locally in Docker
+    image: postgres:13-alpine
+    container_name: online_ordering_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_DB=${DB_NAME} # Reads from .env file at the root (if docker-compose supports it directly)
+      - POSTGRES_USER=${DB_USER} # or hardcode if .env is not read by compose for this
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "5432:5432" # Expose PostgreSQL port if needed for direct access
+    networks:
+      - online_ordering_network
+
+volumes:
+  postgres_data:
+  # static_volume:
+  # media_volume:
+
+networks:
+  online_ordering_network:
+    driver: bridge
