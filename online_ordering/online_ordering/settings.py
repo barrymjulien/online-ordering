@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
     'django_filters',
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -145,4 +146,14 @@ REST_FRAMEWORK = {
     ),
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 10, # Example page size
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema', # Added for drf-spectacular
 }
+
+# Optional: drf-spectacular settings (can be added if customization is needed)
+# SPECTACULAR_SETTINGS = {
+#     'TITLE': 'Online Ordering API',
+#     'DESCRIPTION': 'API for the Online Ordering platform',
+#     'VERSION': '1.0.0',
+#     'SERVE_INCLUDE_SCHEMA': False, # Usually False for production
+#     # OTHER SETTINGS
+# }
