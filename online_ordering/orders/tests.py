@@ -2,9 +2,9 @@ from django.test import TestCase
 from django.contrib.auth import get_user_model
 from decimal import Decimal
 
-from ..models import Order, OrderItem
-from online_ordering.restaurants.models import Restaurant, MenuItemCategory, MenuItem # Adjusted import
-from online_ordering.users.models import Address # For potential future use if Order needs Address
+from .models import Order, OrderItem # Corrected relative import
+from restaurants.models import Restaurant, MenuItemCategory, MenuItem # Adjusted import
+from users.models import Address # For potential future use if Order needs Address
 
 User = get_user_model()
 

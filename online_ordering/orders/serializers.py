@@ -1,9 +1,9 @@
 from rest_framework import serializers
 from .models import Order, OrderItem
 # Ensure correct import paths based on your project structure
-from online_ordering.restaurants.models import MenuItem 
-from online_ordering.users.serializers import AddressSerializer # For displaying delivery address
-from online_ordering.restaurants.serializers import MenuItemSerializer as RestaurantMenuItemSerializer # For displaying menu item details in order
+from restaurants.models import MenuItem 
+from users.serializers import AddressSerializer # For displaying delivery address
+from restaurants.serializers import MenuItemSerializer as RestaurantMenuItemSerializer # For displaying menu item details in order
 
 class OrderItemCreateSerializer(serializers.Serializer): # Not a ModelSerializer
     menu_item_id = serializers.IntegerField()

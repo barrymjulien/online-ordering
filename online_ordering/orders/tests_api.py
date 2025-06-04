@@ -4,9 +4,9 @@ from rest_framework.test import APITestCase, APIClient
 from django.contrib.auth import get_user_model
 from decimal import Decimal
 
-from online_ordering.restaurants.models import Restaurant, MenuItemCategory, MenuItem
-from online_ordering.users.models import Address
-from ..models import Order, OrderItem
+from restaurants.models import Restaurant, MenuItemCategory, MenuItem
+from users.models import Address
+from .models import Order, OrderItem # Corrected relative import
 
 User = get_user_model()
 

@@ -3,8 +3,8 @@ from rest_framework import viewsets, permissions, status
 from rest_framework.response import Response
 from .models import Order, OrderItem
 from .serializers import OrderSerializer, OrderCreateSerializer
-from online_ordering.restaurants.models import Restaurant, MenuItem # Adjusted import
-from online_ordering.users.models import Address # Adjusted import for address validation
+from restaurants.models import Restaurant, MenuItem # Adjusted import
+from users.models import Address # Adjusted import for address validation
 
 class OrderViewSet(viewsets.ModelViewSet):
     queryset = Order.objects.all() # Default queryset
@@ -67,16 +67,16 @@ class OrderViewSet(viewsets.ModelViewSet):
 
                 price_at_order_time = menu_item.price # Capture current price
                 quantity = item_data['quantity']
-                subtotal = price_at_order_time * quantity # This will be recalculated by OrderItem.save() but good to have here for total_amount
-                total_amount += subtotal
+                calculated_subtotal = price_at_order_time * quantity # Calculate subtotal
+                total_amount += calculated_subtotal # Add to total order amount
 
                 order_item_instances_to_create.append(
                     OrderItem(
                         order=order,
                         menu_item=menu_item,
                         quantity=quantity,
-                        price_at_order_time=price_at_order_time
-                        # subtotal will be calculated on save by the model's save method
+                        price_at_order_time=price_at_order_time,
+                        subtotal=calculated_subtotal # Set subtotal directly
                     )
                 )
             
